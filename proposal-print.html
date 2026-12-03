@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tripfare: Final Project Proposal</title>
+<style>
+  @page { size: Letter; margin: 0.9in 1in; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; margin: 0; }
+  h1 { font-size: 20pt; margin: 0; }
+  .sub { color: #666; margin: 2px 0 24px; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; color: #c2410c; margin: 20px 0 6px; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <h1>Tripfare: Road Trip Planner</h1>
+  <p class="sub">Quentin Jenkins · CS 344 Final Project Proposal · December 2, 2026</p>
+
+  <h2>Idea</h2>
+  <p>A road trip planner for students and friend groups. Enter a start and destination, and Tripfare shows the route, the total cost (gas, lodging, food) per person, where to stop each night, and the weather along the way. After the trip, it splits the costs between everyone.</p>
+
+  <h2>Pages</h2>
+  <ol>
+    <li><strong>Home:</strong> introduces the app and how to use it.</li>
+    <li><strong>Plan a trip:</strong> route map, cost breakdown, overnight stops and weather.</li>
+    <li><strong>Split costs:</strong> tracks who paid for what and who owes whom.</li>
+    <li><strong>My trips:</strong> saved trips, with a side-by-side comparison.</li>
+  </ol>
+
+  <h2>Free APIs</h2>
+  <p>OpenStreetMap + Leaflet (map), OSRM (routes), Photon (place search), Open-Meteo (weather). None need an API key.</p>
+
+  <h2>Requirements covered</h2>
+  <ul>
+    <li><strong>HTML:</strong> semantic structure and navigation on every page.</li>
+    <li><strong>CSS:</strong> Flexbox and Grid, responsive on phones, light and dark mode.</li>
+    <li><strong>JavaScript:</strong> cost calculations, live API data and DOM updates.</li>
+    <li><strong>Saved data:</strong> trips and preferences stored with localStorage.</li>
+  </ul>
+
+  <h2>Questions for you</h2>
+  <ol>
+    <li>Are four pages the right scope?</li>
+    <li>Is there a feature you'd like me to add?</li>
+  </ol>
+</body>
+</html>

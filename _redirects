@@ -1,0 +1,9 @@
+# Keep non-site files private if the whole folder is uploaded.
+# The "!" forces the rule even though the file exists.
+/PROPOSAL.md            /404.html  404!
+/Tripfare-Proposal.pdf  /404.html  404!
+/proposal-print.html    /404.html  404!
+/README.md              /404.html  404!
+/tools/*                /404.html  404!
+/AUDIT.md               /404.html  404!
+/DESIGN-NOTES.md  /404.html  404!

@@ -1,0 +1,16 @@
+# Security headers for every page (Netlify reads this file on every deploy method, including drag-and-drop).
+# The Content-Security-Policy only allows the services Tripfare actually uses:
+#   scripts/styles: this site, unpkg (Leaflet), Google Fonts
+#   map images:     tile.openstreetmap.org
+#   API calls:      Photon (search), OSRM (routes), Open-Meteo (weather)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src https://photon.komoot.io https://router.project-osrm.org https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Cache the site's own CSS and JS for a day; HTML always revalidates so updates appear right away.
+/css/*
+  Cache-Control: public, max-age=86400
+/js/*
+  Cache-Control: public, max-age=86400

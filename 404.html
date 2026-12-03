@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found · Tripfare</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/index.html" aria-label="Tripfare home">
+        <span class="brand-mark"><i data-lucide="route"></i></span> Tripfare
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/index.html"><i data-lucide="house"></i> Home</a></li>
+          <li><a href="/plan.html"><i data-lucide="map"></i> Plan a trip</a></li>
+          <li><a href="/split.html"><i data-lucide="hand-coins"></i> Split costs</a></li>
+          <li><a href="/trips.html"><i data-lucide="bookmark"></i> My trips</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+        <button type="button" id="settings-btn" class="icon-btn" aria-label="Preferences"><i data-lucide="settings"></i></button>
+      </div>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container section" aria-labelledby="nf-title">
+      <div class="empty">
+        <i data-lucide="signpost"></i>
+        <h1 id="nf-title">Wrong turn</h1>
+        <p>We couldn't find that page. It may have moved, or the link may be mistyped.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/index.html"><i data-lucide="house"></i> Go home</a>
+          <a class="btn" href="/plan.html"><i data-lucide="map"></i> Plan a trip</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-year></span> Tripfare · Final project, CS 344 Web Design · <a href="/index.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/icons.js" defer></script>
+  <script src="/js/common.js" defer></script>
+</body>
+</html>

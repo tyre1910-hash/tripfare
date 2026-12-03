@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan a trip · Tripfare</title>
+  <meta name="description" content="Map a driving route, estimate fuel, lodging and food costs, find overnight stops and see the weather along the way.">
+  <meta name="theme-color" content="#c2410c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Plan a trip · Tripfare">
+  <meta property="og:description" content="Map a driving route, estimate fuel, lodging and food costs, find overnight stops and see the weather along the way.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Tripfare home">
+        <span class="brand-mark"><i data-lucide="route"></i></span> Tripfare
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html"><i data-lucide="house"></i> Home</a></li>
+          <li><a href="plan.html" aria-current="page"><i data-lucide="map"></i> Plan a trip</a></li>
+          <li><a href="split.html"><i data-lucide="hand-coins"></i> Split costs</a></li>
+          <li><a href="trips.html"><i data-lucide="bookmark"></i> My trips</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+        <button type="button" id="settings-btn" class="icon-btn" aria-label="Preferences"><i data-lucide="settings"></i></button>
+      </div>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head" aria-labelledby="page-title">
+      <h1 id="page-title">Plan your drive</h1>
+      <p>Choose where you're starting and where you're headed. Tripfare maps the route, estimates the full cost, suggests where to stop each night and checks the forecast along the way.</p>
+    </section>
+
+    <div class="container planner">
+      <form id="trip-form" class="card planner-form" novalidate aria-label="Trip details">
+        <h2 class="section-label"><i data-lucide="map-pin"></i> Route</h2>
+
+        <div class="field">
+          <label for="from">Starting from</label>
+          <div class="ac">
+            <input id="from" class="place-input" type="text" autocomplete="off" placeholder="City or address" required>
+            <ul class="ac-list" id="from-list" role="listbox" aria-label="Suggestions" hidden></ul>
+          </div>
+        </div>
+
+        <div class="stops" aria-live="polite"></div>
+        <button type="button" class="btn btn-ghost btn-sm add-stop"><i data-lucide="plus"></i> Add a stop</button>
+
+        <div class="field">
+          <label for="to">Destination</label>
+          <div class="ac">
+            <input id="to" class="place-input" type="text" autocomplete="off" placeholder="City or address" required>
+            <ul class="ac-list" id="to-list" role="listbox" aria-label="Suggestions" hidden></ul>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Departure date</label>
+            <input id="date" type="date">
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input id="travelers" type="number" min="1" max="12" step="1" value="2" required>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="roundtrip"> Round trip (drive back home)</label>
+
+        <hr>
+        <h2 class="section-label"><i data-lucide="car"></i> Vehicle &amp; fuel</h2>
+
+        <div class="field">
+          <label for="vehicle">Vehicle type</label>
+          <select id="vehicle">
+            <option value="hybrid">Hybrid</option>
+            <option value="compact">Compact car</option>
+            <option value="sedan">Midsize sedan</option>
+            <option value="suv">SUV / crossover</option>
+            <option value="minivan">Minivan</option>
+            <option value="pickup">Pickup truck</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="row-3">
+          <div class="field">
+            <label for="eff">Fuel economy</label>
+            <div class="input-unit"><input id="eff" type="number" min="1" step="0.1" required><span data-u="eff">MPG</span></div>
+          </div>
+          <div class="field">
+            <label for="price">Gas price</label>
+            <div class="input-unit"><input id="price" type="number" min="0.01" step="0.01" required><span data-u="price">$/gal</span></div>
+          </div>
+          <div class="field">
+            <label for="tank">Tank size</label>
+            <div class="input-unit"><input id="tank" type="number" min="1" step="0.1" required><span data-u="vol">gal</span></div>
+          </div>
+        </div>
+
+        <hr>
+        <h2 class="section-label"><i data-lucide="wallet"></i> Pace &amp; budget</h2>
+
+        <div class="row">
+          <div class="field">
+            <label for="hpd">Driving hours per day</label>
+            <input id="hpd" type="number" min="2" max="16" step="0.5" required>
+          </div>
+          <div class="field">
+            <label for="stay">Nights at destination</label>
+            <input id="stay" type="number" min="0" max="60" step="1" value="0" required>
+          </div>
+        </div>
+        <div class="row-3">
+          <div class="field">
+            <label for="lodging">Lodging / night</label>
+            <div class="input-unit prefix"><span>$</span><input id="lodging" type="number" min="0" step="1" value="120" required></div>
+          </div>
+          <div class="field">
+            <label for="food">Food / person / day</label>
+            <div class="input-unit prefix"><span>$</span><input id="food" type="number" min="0" step="1" value="35" required></div>
+          </div>
+          <div class="field">
+            <label for="extras">Tolls &amp; extras</label>
+            <div class="input-unit prefix"><span>$</span><input id="extras" type="number" min="0" step="1" value="0" required></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg btn-block" type="submit"><i data-lucide="navigation"></i> Plan my trip</button>
+          <button class="btn btn-block example-btn" type="button"><i data-lucide="sparkles"></i> Fill in an example</button>
+        </div>
+      </form>
+
+      <section class="stack" aria-labelledby="results-title">
+        <h2 id="results-title" class="sr-only">Trip plan</h2>
+        <div class="map-wrap">
+          <div id="map" class="map" role="region" aria-label="Route map"></div>
+          <div class="map-loading" hidden><div class="loading-pill"><div class="spinner"></div><span class="loading-text">Finding the best route…</span></div></div>
+        </div>
+        <div class="results stack" aria-live="polite">
+          <div class="empty">
+            <i data-lucide="map-pinned"></i>
+            <h3>Your trip will appear here</h3>
+            <p>Enter a starting point and a destination, then press <strong>Plan my trip</strong>. In a hurry? Press <strong>Fill in an example</strong>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-year></span> Tripfare · Final project, CS 344 Web Design · <a href="index.html#privacy">Privacy</a></p>
+      <p>Routing by <a href="https://project-osrm.org/">OSRM</a> · Search by <a href="https://photon.komoot.io/">Photon</a> · Weather by <a href="https://open-meteo.com/">Open-Meteo</a></p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/plan.js" defer></script>
+</body>
+</html>

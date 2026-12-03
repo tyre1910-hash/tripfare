@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My trips · Tripfare</title>
+  <meta name="description" content="Your saved road trips. Compare costs, reopen a plan, or split the expenses.">
+  <meta name="theme-color" content="#c2410c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="My trips · Tripfare">
+  <meta property="og:description" content="Your saved road trips. Compare costs, reopen a plan, or split the expenses.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Tripfare home">
+        <span class="brand-mark"><i data-lucide="route"></i></span> Tripfare
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html"><i data-lucide="house"></i> Home</a></li>
+          <li><a href="plan.html"><i data-lucide="map"></i> Plan a trip</a></li>
+          <li><a href="split.html"><i data-lucide="hand-coins"></i> Split costs</a></li>
+          <li><a href="trips.html" aria-current="page"><i data-lucide="bookmark"></i> My trips</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+        <button type="button" id="settings-btn" class="icon-btn" aria-label="Preferences"><i data-lucide="settings"></i></button>
+      </div>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head" aria-labelledby="page-title">
+      <h1 id="page-title">My trips</h1>
+      <p>Every trip you save lives here. Select two or three to compare them side by side, or reopen one to tweak the plan.</p>
+    </section>
+
+    <div class="container">
+      <div class="toolbar no-print" role="search">
+        <div class="grow">
+          <i data-lucide="search"></i>
+          <label for="trip-search" class="sr-only">Search trips</label>
+          <input id="trip-search" type="search" placeholder="Search by name or city">
+        </div>
+        <label for="trip-sort" class="sr-only">Sort trips</label>
+        <select id="trip-sort">
+          <option value="newest">Newest first</option>
+          <option value="cheapest">Lowest cost</option>
+          <option value="perperson">Lowest per person</option>
+          <option value="shortest">Shortest drive</option>
+          <option value="longest">Longest drive</option>
+        </select>
+        <button type="button" class="btn btn-primary compare-btn" disabled><i data-lucide="scale"></i> <span>Compare (<span class="sel-count">0</span>)</span></button>
+        <button type="button" class="btn export-btn"><i data-lucide="file-down"></i> Export</button>
+        <label class="btn import-label"><i data-lucide="file-up"></i> Import
+          <input type="file" class="sr-only import-input" accept="application/json,.json">
+        </label>
+      </div>
+
+      <section class="card compare-panel" aria-labelledby="compare-title" hidden>
+        <div class="card-head">
+          <h2 id="compare-title" class="section-label"><i data-lucide="scale"></i> Side-by-side comparison</h2>
+          <button type="button" class="icon-btn close-compare" aria-label="Close comparison"><i data-lucide="x"></i></button>
+        </div>
+        <div class="table-wrap compare-table"></div>
+        <p class="hint">★ marks the best value in each row.</p>
+      </section>
+
+      <h2 class="sr-only">Saved trips</h2>
+      <p class="sr-only trip-status" aria-live="polite"></p>
+      <div class="trip-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-year></span> Tripfare · Final project, CS 344 Web Design · <a href="index.html#privacy">Privacy</a></p>
+      <p>Trips are saved in this browser only. Use Export to keep a backup.</p>
+    </div>
+  </footer>
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/trips.js" defer></script>
+</body>
+</html>

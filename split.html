@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split costs · Tripfare</title>
+  <meta name="description" content="Track who paid for what on your road trip and settle up with the fewest payments.">
+  <meta name="theme-color" content="#c2410c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Split costs · Tripfare">
+  <meta property="og:description" content="Track who paid for what on your road trip and settle up with the fewest payments.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Tripfare home">
+        <span class="brand-mark"><i data-lucide="route"></i></span> Tripfare
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html"><i data-lucide="house"></i> Home</a></li>
+          <li><a href="plan.html"><i data-lucide="map"></i> Plan a trip</a></li>
+          <li><a href="split.html" aria-current="page"><i data-lucide="hand-coins"></i> Split costs</a></li>
+          <li><a href="trips.html"><i data-lucide="bookmark"></i> My trips</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+        <button type="button" id="settings-btn" class="icon-btn" aria-label="Preferences"><i data-lucide="settings"></i></button>
+      </div>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head" aria-labelledby="page-title">
+      <h1 id="page-title">Split the costs</h1>
+      <p>Add everyone on the trip, log what each person paid for, and Tripfare works out the fewest payments needed to make it even.</p>
+    </section>
+
+    <div class="container split-layout">
+      <div class="stack">
+        <section class="card" aria-labelledby="people-title">
+          <div class="card-head">
+            <h2 id="people-title" class="section-label"><i data-lucide="users"></i> Travelers</h2>
+            <span class="badge people-count">0 people</span>
+          </div>
+          <ul class="chips people-list" aria-label="Travelers"></ul>
+          <form class="add-inline add-person-form">
+            <label for="person-name" class="sr-only">Traveler name</label>
+            <input id="person-name" type="text" maxlength="24" placeholder="Add a name, e.g. Jordan" autocomplete="off">
+            <button class="btn" type="submit"><i data-lucide="user-plus"></i> Add</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="expense-title">
+          <h2 id="expense-title" class="section-label"><i data-lucide="receipt"></i> Add an expense</h2>
+          <form class="expense-form" novalidate>
+            <div class="field">
+              <label for="exp-desc">What was it for?</label>
+              <input id="exp-desc" type="text" maxlength="60" placeholder="Gas in Memphis" required>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="exp-amount">Amount</label>
+                <div class="input-unit prefix"><span>$</span><input id="exp-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+              </div>
+              <div class="field">
+                <label for="exp-cat">Category</label>
+                <select id="exp-cat"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="exp-payer">Paid by</label>
+              <select id="exp-payer"></select>
+            </div>
+            <fieldset>
+              <legend class="label">Split between</legend>
+              <div class="checks among-list"></div>
+            </fieldset>
+            <button class="btn btn-primary btn-block" type="submit"><i data-lucide="plus"></i> Add expense</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="import-title">
+          <h2 id="import-title" class="section-label"><i data-lucide="download"></i> Import from a saved trip</h2>
+          <div class="import-box"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <div class="stats summary-stats"></div>
+
+        <section class="card" aria-labelledby="settle-title">
+          <div class="card-head">
+            <h2 id="settle-title" class="section-label"><i data-lucide="arrow-right-left"></i> Settle up</h2>
+            <button type="button" class="btn btn-sm copy-btn"><i data-lucide="copy"></i> Copy summary</button>
+          </div>
+          <div class="settle-box" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="balance-title">
+          <h2 id="balance-title" class="section-label"><i data-lucide="scale"></i> Balances</h2>
+          <p class="hint">Green means the group owes them money. Red means they owe the group.</p>
+          <div class="balances"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="card expenses-card" aria-labelledby="list-title">
+        <div class="card-head">
+          <h2 id="list-title" class="section-label"><i data-lucide="list"></i> All expenses</h2>
+          <button type="button" class="btn btn-sm btn-danger reset-btn"><i data-lucide="rotate-ccw"></i> Start over</button>
+        </div>
+        <div class="table-wrap expense-table"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-year></span> Tripfare · Final project, CS 344 Web Design · <a href="index.html#privacy">Privacy</a></p>
+      <p>Everything on this page is saved in your browser only.</p>
+    </div>
+  </footer>
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/split.js" defer></script>
+</body>
+</html>

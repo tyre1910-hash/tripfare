@@ -1,0 +1,5 @@
+# Static site: no build step. Netlify serves this folder as-is.
+# Security headers live in _headers and private-file rules in _redirects
+# (those two files work with every deploy method, including drag-and-drop).
+[build]
+  publish = "."

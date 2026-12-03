@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripfare — Plan the drive, split the fare</title>
+  <meta name="description" content="Tripfare is a free road trip planner: map your route, estimate fuel, lodging and food costs, check the weather along the way, and split expenses with friends.">
+  <meta name="theme-color" content="#c2410c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tripfare — Plan the drive, split the fare">
+  <meta property="og:description" content="Tripfare is a free road trip planner: map your route, estimate fuel, lodging and food costs, check the weather along the way, and split expenses with friends.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Tripfare home">
+        <span class="brand-mark"><i data-lucide="route"></i></span> Tripfare
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page"><i data-lucide="house"></i> Home</a></li>
+          <li><a href="plan.html"><i data-lucide="map"></i> Plan a trip</a></li>
+          <li><a href="split.html"><i data-lucide="hand-coins"></i> Split costs</a></li>
+          <li><a href="trips.html"><i data-lucide="bookmark"></i> My trips</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+        <button type="button" id="settings-btn" class="icon-btn" aria-label="Preferences"><i data-lucide="settings"></i></button>
+      </div>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Plan the drive.<br>Split the fare.</h1>
+        <p class="lead">Tripfare maps your route, works out what the trip will really cost (gas, motels, food), finds sensible overnight stops, checks the forecast along the way, and settles up with your crew afterward.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="plan.html"><i data-lucide="navigation"></i> Start planning</a>
+          <a class="btn btn-lg" href="plan.html?example=1"><i data-lucide="play"></i> See an example trip</a>
+        </div>
+        <div class="hero-meta">
+          <span><i data-lucide="circle-check"></i> No sign-up</span>
+          <span><i data-lucide="circle-check"></i> Works on your phone</span>
+          <span><i data-lucide="circle-check"></i> Trips saved in your browser</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card">
+          <svg class="art-map" viewBox="0 0 400 250">
+            <rect class="bg" width="400" height="250" rx="10"/>
+            <path class="water" d="M0 170 C 60 150, 90 190, 150 180 S 230 220, 260 250 L 0 250 Z"/>
+            <path class="road" d="M0 60 L 400 90"/>
+            <path class="road" d="M120 0 L 150 250"/>
+            <path class="road" d="M260 0 C 250 80, 300 160, 290 250"/>
+            <path class="road" d="M0 120 C 120 130, 260 110, 400 140"/>
+            <path class="route" d="M48 205 C 110 200, 120 130, 190 125 S 300 70, 352 42"/>
+            <circle class="art-pin" cx="48" cy="205" r="9"/>
+            <circle class="art-pin-night" cx="198" cy="123" r="8"/>
+            <circle class="art-pin" cx="352" cy="42" r="9"/>
+            <text x="62" y="225">Chicago</text>
+            <text x="208" y="146">Night 1</text>
+            <text x="290" y="28">Nashville</text>
+          </svg>
+          <div class="art-stats">
+            <div><span>Distance</span><b>473 mi</b></div>
+            <div><span>Drive time</span><b>7 h 25 m</b></div>
+            <div><span>Per person</span><b>$94</b></div>
+          </div>
+        </div>
+        <div class="float-card"><i data-lucide="sun"></i> 71° · Clear on arrival</div>
+        <div class="float-card low"><i data-lucide="fuel"></i> 16.9 gal · $55 fuel</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="features-title">Everything a road trip needs, in one place</h2>
+          <p>Most map apps tell you how to get there. Tripfare also tells you what it costs, where to sleep, and who owes whom.</p>
+        </div>
+        <div class="features">
+          <article class="card feature">
+            <div class="ico"><i data-lucide="map"></i></div>
+            <h3>Real driving routes</h3>
+            <p>Search any address or city, add up to three stops, and see the actual road route on an interactive map.</p>
+          </article>
+          <article class="card feature">
+            <div class="ico"><i data-lucide="calculator"></i></div>
+            <h3>True trip cost</h3>
+            <p>Fuel from your car's MPG and local gas price, plus lodging, food and tolls, then divided per person.</p>
+          </article>
+          <article class="card feature">
+            <div class="ico"><i data-lucide="moon-star"></i></div>
+            <h3>Overnight stops</h3>
+            <p>Set how many hours you want to drive per day and Tripfare finds a balanced place to stop each night.</p>
+          </article>
+          <article class="card feature">
+            <div class="ico"><i data-lucide="cloud-sun"></i></div>
+            <h3>Weather on the way</h3>
+            <p>A day-by-day forecast for every stop on your route, with warnings for rain, snow and storms.</p>
+          </article>
+          <article class="card feature">
+            <div class="ico"><i data-lucide="hand-coins"></i></div>
+            <h3>Fair cost splitting</h3>
+            <p>Log who paid for what. Tripfare works out the fewest payments needed to settle everyone up.</p>
+          </article>
+          <article class="card feature">
+            <div class="ico"><i data-lucide="scale"></i></div>
+            <h3>Compare options</h3>
+            <p>Save trips and compare them side by side: beach vs. mountains, or the SUV vs. the hybrid.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-title">How it works</h2>
+        </div>
+        <ol class="steps">
+          <li class="card"><h3>Enter your route</h3><p>Pick a start, a destination and any stops, plus your travel date.</p></li>
+          <li class="card"><h3>Tell us about the car</h3><p>Choose a vehicle type or enter your own MPG, tank size and gas price.</p></li>
+          <li class="card"><h3>Review the plan</h3><p>Get the cost breakdown, the day-by-day itinerary and the forecast.</p></li>
+          <li class="card"><h3>Save and split</h3><p>Save the trip, then split the costs with everyone who's coming.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 id="cta-title">Where are you headed?</h2>
+            <p>Your first plan takes less than a minute.</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="plan.html"><i data-lucide="navigation"></i> Plan a trip</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="credits-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="credits-title">Built on open data</h2>
+          <p>Tripfare uses free, open-source services. None of them need an account or API key.</p>
+        </div>
+        <ul class="credits">
+          <li><i data-lucide="map-pinned"></i><div><b>OpenStreetMap + Leaflet</b><span>Map data and the interactive map</span></div></li>
+          <li><i data-lucide="route"></i><div><b>OSRM</b><span>Driving routes, distance and time</span></div></li>
+          <li><i data-lucide="search"></i><div><b>Photon by Komoot</b><span>Place search and autocomplete</span></div></li>
+          <li><i data-lucide="cloud-sun"></i><div><b>Open-Meteo</b><span>16-day weather forecasts</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="privacy-title">Privacy</h2>
+          <p>Tripfare has no accounts and no server of its own. Your trips, expenses and preferences are saved only in this browser, and clearing your browsing data deletes them. Use <a href="trips.html">Export</a> to keep a backup.</p>
+          <p>To plan a route, the places you search for are sent to Photon (search), OSRM (routing) and Open-Meteo (weather). Map images come from OpenStreetMap. Tripfare uses no cookies, analytics or ads.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-year></span> Tripfare · Final project, CS 344 Web Design · <a href="index.html#privacy">Privacy</a></p>
+      <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Weather by <a href="https://open-meteo.com/">Open-Meteo</a></p>
+    </div>
+  </footer>
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/common.js" defer></script>
+</body>
+</html>
